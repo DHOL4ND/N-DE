@@ -1,1 +1,253 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;700;800&display=swap');*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f0efe9;color:#141414;font-family:Manrope,sans-serif;padding:30px}.back,.tag,label{font:12px "DM Mono",monospace;color:#77756e}.tag{margin-top:80px}main{max-width:1000px;margin:auto}.panel{margin-top:20px;padding:45px;border-radius:38px;background:#181818;color:#f0efe9;box-shadow:18px 22px 0 rgba(20,20,20,.08)}label{display:block;margin-bottom:20px}input{display:block;width:100%;margin-top:8px;padding:14px;border-radius:12px;border:1px solid #444;background:#222;color:#fff;font:14px "DM Mono",monospace}button{padding:14px 18px;border:0;border-radius:12px;background:#f0efe9;color:#141414;font-weight:700;cursor:pointer}.digits{margin-top:50px;font:clamp(2rem,7vw,6rem) "DM Mono",monospace;letter-spacing:-.08em}p{color:#777}
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,wght@0,400;1,400&display=swap');
+
+:root, [data-theme="warm"] {
+  --bg: #f0efe9;
+  --surface: #181818;
+  --surface-ink: #f0efe9;
+  --digit-bg: #222222;
+  --ink: #141414;
+  --muted: #6e6b63;
+  --subtle: #9e9a8f;
+  --line: rgba(20, 20, 20, 0.12);
+  --line-strong: rgba(20, 20, 20, 0.22);
+  --accent: #d97706;
+}
+
+[data-theme="dark"] {
+  --bg: #121316;
+  --surface: #1a1c22;
+  --surface-ink: #f4f4f6;
+  --digit-bg: #232630;
+  --ink: #f4f4f6;
+  --muted: #8d929f;
+  --subtle: #565a66;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --accent: #60a5fa;
+}
+
+[data-theme="light"] {
+  --bg: #fafaf9;
+  --surface: #09090b;
+  --surface-ink: #fafaf9;
+  --digit-bg: #18181b;
+  --ink: #09090b;
+  --muted: #64748b;
+  --subtle: #94a3b8;
+  --line: rgba(0, 0, 0, 0.09);
+  --line-strong: rgba(0, 0, 0, 0.18);
+  --accent: #2563eb;
+}
+
+[data-theme="cyber"] {
+  --bg: #07090e;
+  --surface: #0d1117;
+  --surface-ink: #00ffcc;
+  --digit-bg: #131b26;
+  --ink: #00ffcc;
+  --muted: #58a6ff;
+  --subtle: #30363d;
+  --line: rgba(0, 255, 204, 0.15);
+  --line-strong: rgba(0, 255, 204, 0.35);
+  --accent: #00ffcc;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.top-nav {
+  width: 100%;
+  max-width: 760px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.back-link, .tag-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+.back-link:hover { color: var(--ink); }
+
+.main-container {
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.countdown-panel {
+  width: 100%;
+  background: var(--surface);
+  color: var(--surface-ink);
+  border-radius: 32px;
+  padding: 36px 30px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  border: 1px solid var(--line);
+}
+
+.config-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 600px) {
+  .config-row { grid-template-columns: 1fr; }
+}
+
+.input-group label {
+  display: block;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+  margin-bottom: 6px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--surface-ink);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  outline: none;
+}
+.input-group input:focus {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.presets-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 24px;
+}
+
+.preset-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  opacity: 0.6;
+  letter-spacing: 0.08em;
+}
+
+.preset-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--surface-ink);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.preset-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* DIGITS CLUSTER */
+.countdown-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+
+.digit-box {
+  background: var(--digit-bg);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 16px 14px;
+  min-width: 85px;
+  text-align: center;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.digit-val {
+  font-family: 'DM Mono', monospace;
+  font-size: clamp(2rem, 5.5vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  color: var(--surface-ink);
+}
+
+.digit-unit {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  opacity: 0.6;
+  margin-top: 8px;
+}
+
+.digit-sep {
+  font-family: 'DM Mono', monospace;
+  font-size: 1.8rem;
+  opacity: 0.4;
+  margin-bottom: 20px;
+}
+
+.countdown-status {
+  text-align: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-top: 16px;
+}
+
+/* EMBED MODE OVERRIDES */
+body.is-embedded {
+  padding: 0;
+  margin: 0;
+  min-height: 100%;
+  height: 100%;
+  justify-content: center;
+  background: transparent;
+  overflow: hidden;
+}
+
+body.is-embedded .top-nav {
+  display: none;
+}
+
+body.is-embedded .main-container {
+  max-width: 100%;
+  height: 100%;
+  justify-content: center;
+  padding: 8px;
+}
+
+body.is-embedded .countdown-panel {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}

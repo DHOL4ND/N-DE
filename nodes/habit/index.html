@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="warm">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NØDE / 005 — Habit Tracker Matrix</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top-nav" id="topNav">
+    <a class="back-link" href="../../">← NØDE Dashboard</a>
+    <div class="tag-badge">NODE / 005 • HABIT MATRIX</div>
+  </header>
+
+  <main class="main-container">
+    <div class="habit-card" id="habitCard">
+      <!-- HEADER & CONTROLS -->
+      <div class="card-header">
+        <div class="title-group">
+          <span class="card-title">HABIT MATRIX</span>
+          <span class="card-subtitle" id="currentWeekRange">Weekly Streak Tracker</span>
+        </div>
+        <div class="header-actions">
+          <button class="theme-toggle-btn" id="themeToggleBtn" title="Ganti Tema">◐ TEMA</button>
+        </div>
+      </div>
+
+      <!-- HABIT LIST TABLE -->
+      <div class="habit-table-container">
+        <table class="habit-table" id="habitTable">
+          <thead>
+            <tr>
+              <th class="habit-col-name">HABIT</th>
+              <th class="day-th">M</th>
+              <th class="day-th">T</th>
+              <th class="day-th">W</th>
+              <th class="day-th">T</th>
+              <th class="day-th">F</th>
+              <th class="day-th">S</th>
+              <th class="day-th">S</th>
+              <th class="action-th"></th>
+            </tr>
+          </thead>
+          <tbody id="habitListBody">
+            <!-- Dynamic habit rows -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ADD HABIT FORM -->
+      <form class="add-habit-form" id="addHabitForm">
+        <input type="text" id="newHabitInput" placeholder="Tambah habit baru (cth: Baca Buku 20m)..." maxlength="35" required />
+        <button type="submit" class="add-btn">+ Tambah</button>
+      </form>
+
+      <!-- PROGRESS SUMMARY -->
+      <div class="habit-footer">
+        <div class="summary-stat">
+          <span class="stat-num" id="todayScore">0%</span>
+          <span class="stat-desc">Selesai Hari Ini</span>
+        </div>
+        <div class="summary-stat">
+          <span class="stat-num" id="activeHabitsCount">0</span>
+          <span class="stat-desc">Target Aktif</span>
+        </div>
+        <div class="summary-stat">
+          <span class="stat-num" id="totalChecksCount">0</span>
+          <span class="stat-desc">Check-in Minggu Ini</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

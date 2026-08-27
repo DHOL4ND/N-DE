@@ -1,20 +1,106 @@
 const nodes = [
   {
+    id: "clock",
+    number: "001",
     name: "Clock",
-    description: "A quiet little time object.",
+    category: "Time Object",
+    type: "time",
+    description: "A quiet, live ticking time object with analog/digital modes and world timezones.",
     symbol: "12:00",
-    path: "nodes/clock/"
+    path: "nodes/clock/",
+    embedPath: "nodes/clock/?embed=true",
+    keywords: ["clock", "jam", "waktu", "time", "analog", "digital", "timezone", "gmt", "utc", "tick", "progress", "focus"],
+    embedHeight: "380px"
   },
   {
+    id: "calendar",
+    number: "002",
     name: "Calendar",
-    description: "See the shape of your month.",
+    category: "Date Matrix",
+    type: "calendar",
+    description: "See the live shape of your month, active day highlight, and quick notes.",
     symbol: "31",
-    path: "nodes/calendar/"
+    path: "nodes/calendar/",
+    embedPath: "nodes/calendar/?embed=true",
+    keywords: ["calendar", "kalender", "date", "tanggal", "month", "bulan", "notes", "memo", "agenda", "matrix", "schedule"],
+    embedHeight: "480px"
   },
   {
+    id: "countdown",
+    number: "003",
     name: "Countdown",
-    description: "Give a moment somewhere to go.",
+    category: "Temporal Event",
+    type: "time",
+    description: "Give a future moment somewhere to go with precision countdown tickers.",
     symbol: "00:00",
-    path: "nodes/countdown/"
+    path: "nodes/countdown/",
+    embedPath: "nodes/countdown/?embed=true",
+    keywords: ["countdown", "hitung mundur", "timer", "deadline", "event", "target", "milestone", "acara", "midnight", "new year"],
+    embedHeight: "420px"
+  },
+  {
+    id: "pomodoro",
+    number: "004",
+    name: "Pomodoro",
+    category: "Focus Engine",
+    type: "focus",
+    description: "Interval focus timer (25m / 5m / 15m) with session tracker and audio chime.",
+    symbol: "25:00",
+    path: "nodes/pomodoro/",
+    embedPath: "nodes/pomodoro/?embed=true",
+    keywords: ["pomodoro", "focus", "fokus", "timer", "belajar", "kerja", "study", "work", "interval", "break"],
+    embedHeight: "420px"
+  },
+  {
+    id: "habit",
+    number: "005",
+    name: "Habit Tracker",
+    category: "Habit Matrix",
+    type: "productivity",
+    description: "Minimalist weekly streak matrix to build consistent daily rituals.",
+    symbol: "✓✓✓",
+    path: "nodes/habit/",
+    embedPath: "nodes/habit/?embed=true",
+    keywords: ["habit", "kebiasaan", "streak", "tracker", "checklist", "target", "rutinitas", "daily", "matrix"],
+    embedHeight: "440px"
+  },
+  {
+    id: "ambient",
+    number: "006",
+    name: "Ambient Sound",
+    category: "Audio Engine",
+    type: "focus",
+    description: "Procedural sound generator with real-time Rain, Waves, Wind & Brown Noise.",
+    symbol: "🌧️ 🌊",
+    path: "nodes/ambient/",
+    embedPath: "nodes/ambient/?embed=true",
+    keywords: ["ambient", "sound", "suara", "noise", "rain", "hujan", "waves", "ombak", "wind", "angin", "brown noise", "relax", "audio"],
+    embedHeight: "450px"
+  },
+  {
+    id: "scratchpad",
+    number: "007",
+    name: "Scratchpad",
+    category: "Quick Memo",
+    type: "productivity",
+    description: "Instant distraction-free auto-saving notepad with word counter.",
+    symbol: "📝",
+    path: "nodes/scratchpad/",
+    embedPath: "nodes/scratchpad/?embed=true",
+    keywords: ["scratchpad", "notes", "memo", "catatan", "teks", "notepad", "draft", "jurnal", "quick memo"],
+    embedHeight: "400px"
+  },
+  {
+    id: "quote",
+    number: "008",
+    name: "Zen Quote",
+    category: "Daily Reflection",
+    type: "mind",
+    description: "Thoughtful stoic and philosophical reflections to center your mind.",
+    symbol: "“ ”",
+    path: "nodes/quote/",
+    embedPath: "nodes/quote/?embed=true",
+    keywords: ["quote", "kutipan", "zen", "stoic", "filosofi", "mindset", "refleksi", "motivasi", "inspirasi", "wisdom"],
+    embedHeight: "380px"
   }
 ];

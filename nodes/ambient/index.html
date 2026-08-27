@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="warm">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NØDE / 006 — Ambient Sound Engine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top-nav" id="topNav">
+    <a class="back-link" href="../../">← NØDE Dashboard</a>
+    <div class="tag-badge">NODE / 006 • AUDIO GENERATOR</div>
+  </header>
+
+  <main class="main-container">
+    <div class="sound-card" id="soundCard">
+      <!-- HEADER & CONTROLS -->
+      <div class="card-header">
+        <div class="title-group">
+          <span class="card-title">AMBIENT FOCUS SOUND</span>
+          <span class="card-subtitle">Procedural Web Audio Generator</span>
+        </div>
+        <div class="header-actions">
+          <button class="theme-toggle-btn" id="themeToggleBtn" title="Ganti Tema">◐ TEMA</button>
+        </div>
+      </div>
+
+      <!-- MASTER PLAY / MUTE BAR -->
+      <div class="master-bar">
+        <button class="master-play-btn" id="masterPlayBtn">▶ Play Semua</button>
+        <div class="volume-slider-group">
+          <span class="vol-icon">🔈</span>
+          <input type="range" id="masterVolume" min="0" max="1" step="0.05" value="0.7" class="vol-slider" />
+          <span class="vol-icon">🔊</span>
+        </div>
+      </div>
+
+      <!-- SOUND CHANNELS GRID -->
+      <div class="channels-grid">
+        <!-- CHANNEL 1: RAIN -->
+        <div class="channel-card" data-sound="rain">
+          <div class="channel-top">
+            <span class="ch-icon">🌧️</span>
+            <span class="ch-name">Rainfall (Hujan)</span>
+            <button class="ch-toggle-btn" id="toggleRain">Off</button>
+          </div>
+          <input type="range" class="ch-slider" id="volRain" min="0" max="1" step="0.05" value="0.5" />
+        </div>
+
+        <!-- CHANNEL 2: WAVES -->
+        <div class="channel-card" data-sound="waves">
+          <div class="channel-top">
+            <span class="ch-icon">🌊</span>
+            <span class="ch-name">Ocean Swell (Ombak)</span>
+            <button class="ch-toggle-btn" id="toggleWaves">Off</button>
+          </div>
+          <input type="range" class="ch-slider" id="volWaves" min="0" max="1" step="0.05" value="0.5" />
+        </div>
+
+        <!-- CHANNEL 3: WIND -->
+        <div class="channel-card" data-sound="wind">
+          <div class="channel-top">
+            <span class="ch-icon">🍃</span>
+            <span class="ch-name">Forest Wind (Angin)</span>
+            <button class="ch-toggle-btn" id="toggleWind">Off</button>
+          </div>
+          <input type="range" class="ch-slider" id="volWind" min="0" max="1" step="0.05" value="0.4" />
+        </div>
+
+        <!-- CHANNEL 4: BROWN NOISE -->
+        <div class="channel-card" data-sound="brown">
+          <div class="channel-top">
+            <span class="ch-icon">☕</span>
+            <span class="ch-name">Brown Noise (Fokus)</span>
+            <button class="ch-toggle-btn" id="toggleBrown">Off</button>
+          </div>
+          <input type="range" class="ch-slider" id="volBrown" min="0" max="1" step="0.05" value="0.6" />
+        </div>
+      </div>
+
+      <div class="sound-footer">
+        <span class="footer-note">⚡ 100% sintetis real-time via Web Audio API • Tanpa buffering file audio eksternal</span>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

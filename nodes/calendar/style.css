@@ -1,1 +1,301 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;700;800&display=swap');*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f0efe9;color:#141414;font-family:Manrope,sans-serif;padding:30px}.back,.tag{font:12px "DM Mono",monospace;color:#77756e}.tag{margin-top:80px}main{max-width:900px;margin:auto}.panel{margin-top:20px;padding:35px;border-radius:36px;background:rgba(255,255,255,.55);border:1px solid #ddd;box-shadow:18px 22px 0 rgba(20,20,20,.06)}.controls{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}h1{font-size:2.5rem;letter-spacing:-.07em;margin:0}button{border:0;background:#181818;color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer}.week,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.week{font:11px "DM Mono",monospace;color:#777;margin-bottom:8px}.week span{padding:8px}.days div{aspect-ratio:1;border-radius:14px;display:grid;place-items:center}.days .today{background:#181818;color:#fff}.days .empty{opacity:0}p{color:#777}
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,wght@0,400;1,400&display=swap');
+
+:root, [data-theme="warm"] {
+  --bg: #f0efe9;
+  --surface: #ffffff;
+  --surface-card: rgba(255, 255, 255, 0.75);
+  --cell-bg: rgba(255, 255, 255, 0.45);
+  --cell-hover: rgba(255, 255, 255, 0.95);
+  --cell-today-bg: #181818;
+  --cell-today-ink: #ffffff;
+  --ink: #141414;
+  --muted: #6e6b63;
+  --subtle: #9e9a8f;
+  --line: rgba(20, 20, 20, 0.12);
+  --line-strong: rgba(20, 20, 20, 0.22);
+  --accent: #d97706;
+}
+
+[data-theme="dark"] {
+  --bg: #121316;
+  --surface: #1a1c22;
+  --surface-card: rgba(26, 28, 34, 0.8);
+  --cell-bg: rgba(35, 38, 46, 0.6);
+  --cell-hover: rgba(48, 52, 63, 0.9);
+  --cell-today-bg: #60a5fa;
+  --cell-today-ink: #0d1117;
+  --ink: #f4f4f6;
+  --muted: #8d929f;
+  --subtle: #565a66;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --accent: #60a5fa;
+}
+
+[data-theme="light"] {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-card: rgba(255, 255, 255, 0.85);
+  --cell-bg: rgba(240, 240, 240, 0.6);
+  --cell-hover: rgba(255, 255, 255, 1);
+  --cell-today-bg: #09090b;
+  --cell-today-ink: #ffffff;
+  --ink: #09090b;
+  --muted: #64748b;
+  --subtle: #94a3b8;
+  --line: rgba(0, 0, 0, 0.09);
+  --line-strong: rgba(0, 0, 0, 0.18);
+  --accent: #2563eb;
+}
+
+[data-theme="cyber"] {
+  --bg: #07090e;
+  --surface: #0d1117;
+  --surface-card: rgba(13, 17, 23, 0.8);
+  --cell-bg: rgba(20, 26, 36, 0.6);
+  --cell-hover: rgba(30, 40, 56, 0.9);
+  --cell-today-bg: #00ffcc;
+  --cell-today-ink: #07090e;
+  --ink: #00ffcc;
+  --muted: #58a6ff;
+  --subtle: #30363d;
+  --line: rgba(0, 255, 204, 0.15);
+  --line-strong: rgba(0, 255, 204, 0.35);
+  --accent: #00ffcc;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.top-nav {
+  width: 100%;
+  max-width: 680px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.back-link, .tag-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+.back-link:hover { color: var(--ink); }
+
+.main-container {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.calendar-card {
+  width: 100%;
+  background: var(--surface-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  padding: 34px 30px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.month-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  margin: 0;
+}
+
+.today-jump-btn {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.today-jump-btn:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.nav-btn {
+  background: var(--ink);
+  color: var(--bg);
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.nav-btn:hover {
+  transform: scale(1.06);
+  opacity: 0.9;
+}
+
+.week, .days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.week {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.week span {
+  padding: 4px 0;
+}
+
+.days div {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.88rem;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.15s ease;
+  background: var(--cell-bg);
+  border: 1px solid transparent;
+  color: var(--ink);
+}
+
+.days div:hover:not(.empty) {
+  background: var(--cell-hover);
+  border-color: var(--line);
+  transform: translateY(-1px);
+}
+
+.days .today {
+  background: var(--cell-today-bg) !important;
+  color: var(--cell-today-ink) !important;
+  font-weight: 700;
+}
+
+.days .selected {
+  border: 2px solid var(--accent) !important;
+}
+
+.days .has-note::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.days .empty {
+  opacity: 0;
+  pointer-events: none;
+  background: transparent;
+}
+
+/* NOTE DRAWER */
+.date-detail-box {
+  margin-top: 22px;
+  padding: 14px 18px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+
+.detail-date {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.day-note-input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--ink);
+  outline: none;
+}
+
+/* EMBED MODE OVERRIDES */
+body.is-embedded {
+  padding: 0;
+  margin: 0;
+  min-height: 100%;
+  height: 100%;
+  justify-content: center;
+  background: transparent;
+  overflow: hidden;
+}
+
+body.is-embedded .top-nav {
+  display: none;
+}
+
+body.is-embedded .main-container {
+  max-width: 100%;
+  height: 100%;
+  justify-content: center;
+  padding: 8px;
+}
+
+body.is-embedded .calendar-card {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  padding: 24px;
+}

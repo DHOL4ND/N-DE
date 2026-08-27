@@ -1,4 +1,68 @@
-<!DOCTYPE html><html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NØDE / Countdown</title><link rel="stylesheet" href="style.css"></head><body>
-<a class="back" href="../../">← NØDE</a><main><div class="tag">NODE / 003</div><div class="panel"><label>EVENT NAME<input id="name" value="Something ahead"></label><label>DATE & TIME<input id="target" type="datetime-local"></label><button id="start">START COUNTDOWN</button><div class="digits" id="digits">00 : 00 : 00 : 00</div></div><p>Give a moment somewhere to go.</p></main><script src="script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en" data-theme="warm">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NØDE / 003 — Countdown</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top-nav" id="topNav">
+    <a class="back-link" href="../../">← NØDE Dashboard</a>
+    <div class="tag-badge">NODE / 003 • TEMPORAL EVENT</div>
+  </header>
+
+  <main class="main-container">
+    <div class="countdown-panel" id="countdownPanel">
+      <div class="config-row" id="configRow">
+        <div class="input-group">
+          <label for="eventNameInput">EVENT NAME</label>
+          <input id="eventNameInput" type="text" value="Special Moment" placeholder="e.g. Project Launch" />
+        </div>
+
+        <div class="input-group">
+          <label for="targetInput">TARGET DATE & TIME</label>
+          <input id="targetInput" type="datetime-local" />
+        </div>
+      </div>
+
+      <!-- QUICK PRESETS & THEME -->
+      <div class="presets-row" id="presetsRow">
+        <span class="preset-label">PRESETS:</span>
+        <button class="preset-btn" id="presetMidnight">Midnight</button>
+        <button class="preset-btn" id="presetWeekend">Weekend</button>
+        <button class="preset-btn" id="preset24h">+24 Hours</button>
+        <button class="preset-btn" id="presetNewYear">New Year</button>
+        <button class="preset-btn" id="themeToggleBtn" title="Ganti Tema (Warm / Dark / Light / Cyber)" aria-label="Ganti Tema" style="margin-left: auto;">◐ TEMA</button>
+      </div>
+
+      <!-- MAIN DIGITS CLUSTER -->
+      <div class="countdown-display" id="countdownDisplay">
+        <div class="digit-box">
+          <div class="digit-val" id="dDays">00</div>
+          <div class="digit-unit">DAYS</div>
+        </div>
+        <div class="digit-sep">:</div>
+        <div class="digit-box">
+          <div class="digit-val" id="dHours">00</div>
+          <div class="digit-unit">HOURS</div>
+        </div>
+        <div class="digit-sep">:</div>
+        <div class="digit-box">
+          <div class="digit-val" id="dMinutes">00</div>
+          <div class="digit-unit">MINS</div>
+        </div>
+        <div class="digit-sep">:</div>
+        <div class="digit-box">
+          <div class="digit-val" id="dSeconds">00</div>
+          <div class="digit-unit">SECS</div>
+        </div>
+      </div>
+
+      <div class="countdown-status" id="countdownStatus">TICKING TOWARDS EVENT</div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

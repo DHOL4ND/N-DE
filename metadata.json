@@ -1,0 +1,8 @@
+{
+  "name": "NØDE — Digital Experiences",
+  "description": "Interactive minimalist digital objects with dynamic live motion, real-time widgets, 3D tilt interaction, and ambient physics (Clock, Calendar, Countdown, Pomodoro, Habit Tracker, Ambient Sound, Scratchpad, Zen Quote).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

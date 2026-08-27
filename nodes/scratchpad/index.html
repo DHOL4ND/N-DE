@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="warm">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NØDE / 007 — Quick Scratchpad</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top-nav" id="topNav">
+    <a class="back-link" href="../../">← NØDE Dashboard</a>
+    <div class="tag-badge">NODE / 007 • QUICK MEMO</div>
+  </header>
+
+  <main class="main-container">
+    <div class="scratch-card" id="scratchCard">
+      <!-- HEADER & CONTROLS -->
+      <div class="card-header">
+        <div class="title-group">
+          <span class="card-title">QUICK SCRATCHPAD</span>
+          <span class="card-subtitle">Auto-saving local memo & notes</span>
+        </div>
+        <div class="header-actions">
+          <button class="theme-toggle-btn" id="themeToggleBtn" title="Ganti Tema">◐ TEMA</button>
+        </div>
+      </div>
+
+      <!-- TEXT AREA -->
+      <div class="editor-area">
+        <textarea id="scratchText" placeholder="Ketik catatan instan, ide kilat, draft to-do, atau memo di sini (tersimpan otomatis)..."></textarea>
+      </div>
+
+      <!-- FOOTER STATS & ACTIONS -->
+      <div class="scratch-footer">
+        <div class="text-counts">
+          <span id="wordCount">0 kata</span> • <span id="charCount">0 karakter</span>
+        </div>
+        <div class="footer-actions">
+          <button class="action-btn" id="btnCopyNote">📋 Salin Teks</button>
+          <button class="action-btn danger" id="btnClearNote">🗑️ Bersihkan</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

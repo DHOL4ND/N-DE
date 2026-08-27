@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="warm">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NØDE / 004 — Pomodoro Focus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top-nav" id="topNav">
+    <a class="back-link" href="../../">← NØDE Dashboard</a>
+    <div class="tag-badge">NODE / 004 • FOCUS ENGINE</div>
+  </header>
+
+  <main class="main-container">
+    <div class="pomo-card" id="pomoCard">
+      <!-- TOP MODE BUTTONS & THEME -->
+      <div class="pomo-modes">
+        <div class="btn-group">
+          <button class="mode-btn active" data-mode="focus">Focus (25m)</button>
+          <button class="mode-btn" data-mode="short">Short Break (5m)</button>
+          <button class="mode-btn" data-mode="long">Long Break (15m)</button>
+        </div>
+        <button class="theme-toggle-btn" id="themeToggleBtn" title="Ganti Tema (Warm / Dark / Light / Cyber)">◐ TEMA</button>
+      </div>
+
+      <!-- TIMER CIRCULAR / DIGITS DISPLAY -->
+      <div class="timer-display-wrap">
+        <div class="timer-digits" id="timerDigits">25:00</div>
+        <div class="timer-status" id="timerStatus">READY TO FOCUS</div>
+      </div>
+
+      <!-- PROGRESS TRACK -->
+      <div class="pomo-progress-track">
+        <div class="pomo-progress-fill" id="pomoProgressFill"></div>
+      </div>
+
+      <!-- CONTROLS -->
+      <div class="pomo-controls">
+        <button class="ctrl-btn primary" id="btnPlayPause">Mulai Focus</button>
+        <button class="ctrl-btn secondary" id="btnReset">Reset</button>
+        <button class="ctrl-btn icon" id="btnSoundToggle" title="Suara Bel Selesai" aria-label="Toggle Sound">🔔</button>
+      </div>
+
+      <!-- STATS & ROUND COUNTER -->
+      <div class="pomo-footer">
+        <div class="round-counter" id="roundCounter">
+          <span class="round-dot active"></span>
+          <span class="round-dot"></span>
+          <span class="round-dot"></span>
+          <span class="round-dot"></span>
+        </div>
+        <span class="session-stat" id="sessionStat">Sesi 1 dari 4 selesai</span>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

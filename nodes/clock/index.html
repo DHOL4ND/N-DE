@@ -1,5 +1,80 @@
-<!DOCTYPE html><html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NØDE / Clock</title><link rel="stylesheet" href="style.css"></head><body>
-<a class="back" href="../../">← NØDE</a><main><div class="tag">NODE / 001</div><div class="object"><div id="time">00:00:00</div><div id="date"></div></div><h1>Clock</h1><p>A quiet little time object.</p></main>
-<script src="script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en" data-theme="warm">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NØDE / 001 — Clock</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top-nav" id="topNav">
+    <a class="back-link" href="../../">← NØDE Dashboard</a>
+    <div class="tag-badge">NODE / 001 • TIME OBJECT</div>
+  </header>
+
+  <main class="main-container">
+    <div class="controls-bar" id="controlsBar">
+      <div class="btn-group">
+        <button class="mode-btn active" id="btnDigital">Digital</button>
+        <button class="mode-btn" id="btnAnalog">Analog</button>
+      </div>
+
+      <div class="btn-group">
+        <button class="mode-btn active" id="btn24h">24H</button>
+        <button class="mode-btn" id="btn12h">12H</button>
+      </div>
+
+      <div class="select-wrapper">
+        <select id="tzSelect" class="tz-select" aria-label="Select Timezone">
+          <option value="local">Local Time</option>
+          <option value="UTC">UTC / GMT</option>
+          <option value="America/New_York">New York (EST)</option>
+          <option value="Europe/London">London (GMT)</option>
+          <option value="Asia/Tokyo">Tokyo (JST)</option>
+          <option value="Asia/Jakarta">Jakarta (WIB)</option>
+        </select>
+      </div>
+
+      <button class="icon-btn" id="themeToggleBtn" title="Ganti Tema (Warm / Dark / Light / Cyber)" aria-label="Ganti Tema">
+        <span>◐</span>
+      </button>
+
+      <button class="icon-btn" id="tickSoundToggle" title="Toggle audio tick" aria-label="Toggle Sound">
+        <span id="tickIcon">🔊</span>
+      </button>
+    </div>
+
+    <!-- MAIN CLOCK OBJECT -->
+    <div class="clock-object" id="clockContainer">
+      <!-- DIGITAL VIEW -->
+      <div class="digital-view" id="digitalView">
+        <div class="time-display" id="time">00:00:00</div>
+        <div class="date-display" id="date">Loading...</div>
+      </div>
+
+      <!-- ANALOG VIEW -->
+      <div class="analog-view" id="analogView" style="display: none;">
+        <div class="analog-dial">
+          <div class="dial-center"></div>
+          <div class="hand hour-hand" id="hourHand"></div>
+          <div class="hand minute-hand" id="minHand"></div>
+          <div class="hand second-hand" id="secHand"></div>
+        </div>
+      </div>
+
+      <!-- DAY PROGRESS BAR -->
+      <div class="day-progress-wrap">
+        <div class="progress-info">
+          <span>DAY PROGRESS</span>
+          <span id="dayPercentText">0.0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="dayPercentFill"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

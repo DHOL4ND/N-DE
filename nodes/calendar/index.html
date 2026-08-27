@@ -1,4 +1,42 @@
-<!DOCTYPE html><html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NØDE / Calendar</title><link rel="stylesheet" href="style.css"></head><body>
-<a class="back" href="../../">← NØDE</a><main><div class="tag">NODE / 002</div><div class="panel"><div class="controls"><button id="prev">←</button><h1 id="month"></h1><button id="next">→</button></div><div id="calendar"></div></div><p>See the shape of your month.</p></main><script src="script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en" data-theme="warm">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NØDE / 002 — Calendar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top-nav" id="topNav">
+    <a class="back-link" href="../../">← NØDE Dashboard</a>
+    <div class="tag-badge">NODE / 002 • DATE MATRIX</div>
+  </header>
+
+  <main class="main-container">
+    <div class="calendar-card" id="calendarCard">
+      <div class="controls">
+        <button class="nav-btn" id="prev" title="Previous Month" aria-label="Previous Month">←</button>
+        <div class="month-title-wrap">
+          <h2 id="monthHeading">August 2026</h2>
+          <button class="today-jump-btn" id="btnToday">TODAY</button>
+          <button class="today-jump-btn theme-btn" id="themeToggleBtn" title="Ganti Tema (Warm / Dark / Light / Cyber)" aria-label="Ganti Tema">◐ TEMA</button>
+        </div>
+        <button class="nav-btn" id="next" title="Next Month" aria-label="Next Month">→</button>
+      </div>
+
+      <div id="calendar" class="calendar-grid-wrap"></div>
+
+      <!-- SELECTED DAY DETAIL DRAWER -->
+      <div class="date-detail-box" id="dateDetailBox">
+        <div class="detail-header">
+          <span class="detail-date" id="selectedDateLabel">Select a day</span>
+          <span class="detail-tag" id="dayNoteTag">QUICK NOTES</span>
+        </div>
+        <input type="text" id="dayNoteInput" class="day-note-input" placeholder="Type a reminder for this date..." aria-label="Date notes" />
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

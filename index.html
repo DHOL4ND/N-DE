@@ -1,35 +1,285 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="warm">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111111">
-  <meta name="description" content="NØDE — small digital experiences.">
-  <title>NØDE — Digital Experiences</title>
+  <meta name="theme-color" content="#f0efe9">
+  <meta name="description" content="NØDE — interactive minimalist digital objects and embeddable micro-widgets.">
+  <title>NØDE — Interactive Digital Experiences & Embeddable Widgets</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="ambient ambient-a"></div>
-  <div class="ambient ambient-b"></div>
+  <!-- INTERACTIVE CANVAS PARTICLES & AMBIENT ORBS -->
+  <canvas id="motionCanvas" class="motion-canvas"></canvas>
+  <div class="ambient ambient-a" id="ambientA"></div>
+  <div class="ambient ambient-b" id="ambientB"></div>
+  <div class="ambient ambient-c" id="ambientC"></div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastNotification" class="toast-notification" aria-live="polite">
+    <span class="toast-icon">✓</span>
+    <span id="toastMessage" class="toast-message">Link embed berhasil disalin!</span>
+  </div>
 
   <header class="topbar">
-    <a class="brand" href="./">NØDE<span class="brand-dot">.</span></a>
-    <div class="top-meta">DIGITAL OBJECTS / 001</div>
+    <div class="brand-group">
+      <a class="brand" href="./" id="brandLogo">NØDE<span class="brand-dot">.</span></a>
+      <span class="live-pill"><span class="pulse-dot"></span> LIVE ENGINE</span>
+    </div>
+    
+    <div class="top-controls">
+      <div class="theme-picker" id="themePicker">
+        <button class="theme-btn active" data-theme-val="warm" title="Warm Minimal">Warm</button>
+        <button class="theme-btn" data-theme-val="dark" title="Notion Dark">Dark</button>
+        <button class="theme-btn" data-theme-val="light" title="Pure Light">Light</button>
+        <button class="theme-btn" data-theme-val="cyber" title="Cyber Glow">Cyber</button>
+      </div>
+      <button class="icon-toggle-btn" id="soundToggle" title="Toggle Interactive Audio" aria-label="Toggle sound">
+        <span id="soundIcon">🔊</span>
+      </button>
+    </div>
   </header>
 
   <main>
+    <!-- HERO SECTION -->
     <section class="hero">
-      <div class="eyebrow">A SMALL COLLECTION OF</div>
-      <h1>digital<br><em>experiences.</em></h1>
-      <p>Simple tools, reimagined as small interactive objects.</p>
+      <div class="hero-top-row">
+        <div class="eyebrow">INTERACTIVE DIGITAL OBJECTS & EMBEDS / 2026</div>
+        <div class="live-clock-badge" id="heroLiveTime">00:00:00</div>
+      </div>
+      <h1 id="heroHeading">living<br><em>objects.</em></h1>
+      <p>Koleksi widget digital minimalis interaktif. Buka langsung untuk digunakan atau salin link embed bersih tanpa distraksi untuk disematkan di Notion, Obsidian, dan Website Anda.</p>
+
+      <div class="hero-interactive-dock">
+        <div class="dock-item">
+          <span class="dock-label">STATUS</span>
+          <span class="dock-val" id="dockStatus">Active • 60 FPS</span>
+        </div>
+        <div class="dock-divider"></div>
+        <div class="dock-item">
+          <span class="dock-label">LOCAL TIME</span>
+          <span class="dock-val" id="dockTime">--:--</span>
+        </div>
+        <div class="dock-divider"></div>
+        <div class="dock-item">
+          <span class="dock-label">EMBED READY</span>
+          <span class="dock-val">Zero Distraction</span>
+        </div>
+      </div>
+
+      <!-- VIEW MODE SWITCHER (GALLERY vs WORKSPACE STUDIO) -->
+      <div class="view-mode-tabs" id="viewModeTabs">
+        <button class="view-tab active" id="tabGallery" data-tab="gallery">
+          <span>🗂️ Galeri Widget (8)</span>
+        </button>
+        <button class="view-tab" id="tabWorkspace" data-tab="workspace">
+          <span>⚡ Workspace Studio (Live Multi-Widget)</span>
+          <span class="tab-badge">NEW</span>
+        </button>
+      </div>
     </section>
 
-    <section class="node-grid" id="nodeGrid" aria-label="NØDE collection"></section>
+    <!-- SECTION: GALLERY VIEW -->
+    <div id="galleryViewWrapper">
+      <!-- SEARCH & FILTER TOOLBAR -->
+      <section class="search-section" id="searchSection">
+        <div class="search-bar-wrap">
+          <div class="search-input-box">
+            <span class="search-icon">🔍</span>
+            <input 
+              type="text" 
+              id="widgetSearchInput" 
+              class="search-input" 
+              placeholder="Cari widget (cth: clock, kalender, countdown, pomodoro, habit, sound)..." 
+              aria-label="Cari widget"
+              autocomplete="off"
+            />
+            <button class="search-clear-btn" id="searchClearBtn" title="Hapus pencarian" style="display: none;">✕</button>
+          </div>
+
+          <div class="filter-pills" id="filterPills">
+            <button class="filter-pill active" data-filter="all">Semua Objek (8)</button>
+            <button class="filter-pill" data-filter="fav">⭐ Favorit</button>
+            <button class="filter-pill" data-filter="time">Waktu & Timer</button>
+            <button class="filter-pill" data-filter="calendar">Kalender</button>
+            <button class="filter-pill" data-filter="focus">Fokus & Audio</button>
+            <button class="filter-pill" data-filter="productivity">Produktivitas</button>
+            <button class="filter-pill" data-filter="mind">Refleksi</button>
+          </div>
+        </div>
+
+        <div class="search-meta-row">
+          <span class="results-count" id="resultsCount">Menampilkan 8 objek widget</span>
+          
+          <div class="card-display-toggle">
+            <span class="display-toggle-label">Preview Kartu:</span>
+            <div class="display-toggle-group">
+              <button class="display-mode-btn active" id="btnBadgeMode" data-mode="badge" title="Tampilan Badge Minimalis">🖼️ Minimal</button>
+              <button class="display-mode-btn" id="btnLiveMode" data-mode="live" title="Tampilan Live Mini Preview Interaktif">⚡ Live Mini</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE 3D NODES GRID -->
+      <section class="node-grid" id="nodeGrid" aria-label="NØDE interactive collection"></section>
+
+      <!-- EMPTY SEARCH STATE -->
+      <div id="noResultsState" class="no-results-state" style="display: none;">
+        <div class="no-results-icon">🔭</div>
+        <h3>Tidak ada widget yang cocok</h3>
+        <p>Coba kata kunci lain seperti "clock", "kalender", "timer", atau reset filter.</p>
+        <button class="reset-filter-btn" id="resetSearchBtn">Reset Pencarian</button>
+      </div>
+    </div>
+
+    <!-- SECTION: LIVE WORKSPACE STUDIO (MULTI-WIDGET DASHBOARD) -->
+    <div id="workspaceViewWrapper" class="workspace-view-wrapper" style="display: none;">
+      <div class="workspace-header">
+        <div class="workspace-title-group">
+          <h2>⚡ Bento Workspace Studio</h2>
+          <p>Papan kerja terintegrasi: Jalankan jam, timer fokus, generator suara ambient, habit tracker, dan catatan langsung bersamaan dalam satu layar.</p>
+        </div>
+        <div class="workspace-actions">
+          <button class="workspace-theme-btn" id="wsThemeSyncBtn">◐ Sinkronkan Tema Semua Widget</button>
+        </div>
+      </div>
+
+      <div class="workspace-bento-grid">
+        <!-- BENTO ITEM 1: LIVE CLOCK -->
+        <div class="bento-card bento-clock">
+          <div class="bento-card-header">
+            <span class="bento-badge">001 • LIVE CLOCK</span>
+            <a href="nodes/clock/" target="_blank" class="bento-link">Buka ↗</a>
+          </div>
+          <div class="bento-iframe-wrap">
+            <iframe src="nodes/clock/?embed=true" title="Live Clock" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <!-- BENTO ITEM 2: POMODORO FOCUS -->
+        <div class="bento-card bento-pomodoro">
+          <div class="bento-card-header">
+            <span class="bento-badge">004 • POMODORO FOCUS</span>
+            <a href="nodes/pomodoro/" target="_blank" class="bento-link">Buka ↗</a>
+          </div>
+          <div class="bento-iframe-wrap">
+            <iframe src="nodes/pomodoro/?embed=true" title="Pomodoro Focus" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <!-- BENTO ITEM 3: AMBIENT SOUND -->
+        <div class="bento-card bento-ambient">
+          <div class="bento-card-header">
+            <span class="bento-badge">006 • AMBIENT FOCUS AUDIO</span>
+            <a href="nodes/ambient/" target="_blank" class="bento-link">Buka ↗</a>
+          </div>
+          <div class="bento-iframe-wrap">
+            <iframe src="nodes/ambient/?embed=true" title="Ambient Sound Generator" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <!-- BENTO ITEM 4: HABIT MATRIX -->
+        <div class="bento-card bento-habit">
+          <div class="bento-card-header">
+            <span class="bento-badge">005 • HABIT MATRIX</span>
+            <a href="nodes/habit/" target="_blank" class="bento-link">Buka ↗</a>
+          </div>
+          <div class="bento-iframe-wrap">
+            <iframe src="nodes/habit/?embed=true" title="Habit Matrix" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <!-- BENTO ITEM 5: QUICK SCRATCHPAD -->
+        <div class="bento-card bento-scratchpad">
+          <div class="bento-card-header">
+            <span class="bento-badge">007 • QUICK MEMO & SCRATCHPAD</span>
+            <a href="nodes/scratchpad/" target="_blank" class="bento-link">Buka ↗</a>
+          </div>
+          <div class="bento-iframe-wrap">
+            <iframe src="nodes/scratchpad/?embed=true" title="Quick Scratchpad" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <!-- BENTO ITEM 6: ZEN QUOTE -->
+        <div class="bento-card bento-quote">
+          <div class="bento-card-header">
+            <span class="bento-badge">008 • ZEN DAILY REFLECTION</span>
+            <a href="nodes/quote/" target="_blank" class="bento-link">Buka ↗</a>
+          </div>
+          <div class="bento-iframe-wrap">
+            <iframe src="nodes/quote/?embed=true" title="Zen Quote" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
 
+  <!-- INTERACTIVE PREVIEW & EMBED SIMULATOR MODAL -->
+  <div id="previewModal" class="preview-modal" aria-hidden="true" role="dialog">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge" id="modalBadge">NODE / 001</span>
+          <h3 class="modal-title" id="modalTitle">Clock Preview & Embed Simulator</h3>
+        </div>
+        <button class="modal-close-btn" id="modalCloseBtn" aria-label="Tutup modal">✕</button>
+      </div>
+
+      <!-- SIMULATOR CONTROLS -->
+      <div class="modal-toolbar">
+        <div class="toolbar-group">
+          <span class="toolbar-label">Ukuran Frame:</span>
+          <div class="size-buttons" id="modalSizeBtns">
+            <button class="size-btn" data-size="320">📱 Mobile (320px)</button>
+            <button class="size-btn active" data-size="480">💻 Notion Col (480px)</button>
+            <button class="size-btn" data-size="100%">🖥️ Penuh (100%)</button>
+          </div>
+        </div>
+
+        <div class="toolbar-group">
+          <span class="toolbar-label">Tema Embed:</span>
+          <div class="theme-buttons" id="modalThemeBtns">
+            <button class="m-theme-btn active" data-theme="warm">Warm</button>
+            <button class="m-theme-btn" data-theme="dark">Dark</button>
+            <button class="m-theme-btn" data-theme="light">Light</button>
+            <button class="m-theme-btn" data-theme="cyber">Cyber</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE STAGE -->
+      <div class="modal-stage" id="modalStage">
+        <div class="stage-frame-container" id="stageFrameContainer" style="width: 480px;">
+          <iframe id="modalPreviewIframe" src="about:blank" title="Widget Live Simulator"></iframe>
+        </div>
+      </div>
+
+      <!-- EMBED LINKS & CODE OUTPUT -->
+      <div class="modal-footer">
+        <div class="code-output-row">
+          <input type="text" id="modalEmbedUrl" readonly class="modal-code-input" />
+          <button class="modal-copy-btn primary" id="modalCopyUrlBtn">📋 Salin Link Embed Notion</button>
+          <button class="modal-copy-btn secondary" id="modalCopyIframeBtn">📋 Salin iframe HTML</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer>
-    <span>NØDE / 2026</span>
-    <span>CREATED BY DHØL</span>
+    <div class="footer-meta">
+      <span>NØDE / 2026</span>
+      <span>•</span>
+      <span>PHYSICS & TACTILE UI</span>
+      <span>•</span>
+      <span>ZERO DISTRACTION EMBEDS</span>
+    </div>
+    <div class="footer-right">
+      <span id="fpsCounter">60 FPS</span>
+      <span>•</span>
+      <span>CREATED BY DHØL</span>
+    </div>
   </footer>
 
   <script src="assets/js/nodes.js"></script>
