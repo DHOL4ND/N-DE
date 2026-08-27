@@ -1,0 +1,1 @@
+function tick(){const d=new Date();document.getElementById("time").textContent=d.toLocaleTimeString([], {hour12:false});document.getElementById("date").textContent=d.toLocaleDateString([], {weekday:"long",year:"numeric",month:"long",day:"numeric"});}tick();setInterval(tick,1000);
